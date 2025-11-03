@@ -9,9 +9,9 @@ app.get("/", (c) => {
 
 app.get("/db-test", async (c) => {
   const startTime = performance.now()
-  console.log("Environment Variable:", c.env.HYPERDRIVE.connectionString)
+  console.log("Environment Variable:", c.env.DATABASE_URL)
   const client = new Client({
-    connectionString: c.env.HYPERDRIVE.connectionString,
+    connectionString: c.env.DATABASE_URL,
   })
   try {
     // Connect to the database
@@ -26,6 +26,7 @@ app.get("/db-test", async (c) => {
       success: true,
       result: result.rows,
       queryTimeMs: `${endTime - startTime} ms`,
+      datacenter: c.req.raw.cf?.colo || "unknown",
     })
   } catch (error: any) {
     console.error("Database error:", error.message)
