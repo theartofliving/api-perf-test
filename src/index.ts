@@ -9,9 +9,10 @@ app.get("/", (c) => {
 
 app.get("/db-test", async (c) => {
   const startTime = performance.now()
-  console.log("Environment Variable:", c.env.DATABASE_URL)
+  const connectionString = c.env.HYPERDRIVE.connectionString
+  console.log("Environment Variable:", connectionString)
   const client = new Client({
-    connectionString: c.env.DATABASE_URL,
+    connectionString,
   })
   try {
     // Connect to the database
