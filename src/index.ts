@@ -17,6 +17,9 @@ app.get("/db-test", async (c) => {
     // Connect to the database
     await client.connect()
     console.log("Connected to PostgreSQL database")
+    
+    const datacenter = c.req.raw.cf?.colo || "unknown"
+    console.log("Request served from datacenter:", datacenter)
 
     // Perform a simple query
     const result = await client.query("SELECT 1;")
